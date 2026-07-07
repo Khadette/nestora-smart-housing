@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body bg-surface text-navy transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-surface-dark text-white;
+}
+
+/* Reusable component classes so styling stays consistent across every page */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-emerald px-5 py-2.5
+      text-sm font-semibold text-white transition-colors hover:bg-emerald-dark;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-navy/20
+      px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white
+      dark:border-white/20 dark:text-white dark:hover:bg-white dark:hover:text-navy;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5
+      text-sm font-semibold text-navy transition-colors hover:bg-gold-dark hover:text-white;
+  }
+  .card {
+    @apply rounded-2xl bg-card dark:bg-card-dark shadow-sm border border-black/5 dark:border-white/5;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-navy/70
+      transition-colors hover:bg-navy/5 dark:text-white/70 dark:hover:bg-white/5;
+  }
+  .sidebar-link.active {
+    @apply bg-emerald text-white hover:bg-emerald;
+  }
+}
